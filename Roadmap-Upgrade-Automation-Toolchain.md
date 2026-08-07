@@ -2,7 +2,7 @@
 
 The plan for taking JasperReports Server upgrades from a manual, expert-gated project to a guided, largely automated workflow — **scan, plan, execute, validate, with humans approving instead of typing**.
 
-Grounded in 16 field-reported upgrade issues (impact/frequency rated from real engagements) and the [4.7→10.1 upgrade playbook](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/upgrade-migration-playbook.md). Roughly half the foundation already exists as proven scripts in the jasper-deploy skill.
+Grounded in 16 field-reported upgrade issues (impact/frequency rated from real engagements) and the [4.7→10.1 upgrade playbook](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/upgrade-migration-playbook.md). Roughly half the foundation already exists as proven scripts in the jasper-deploy skill.
 
 ## Why now
 
@@ -52,7 +52,7 @@ Read-only first, destructive never-by-default - any-version-in (the ladder is da
 
 ## Want to contribute?
 
-The [Functionality backlog](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/upgrade-migration-playbook.md) (playbook sec 0, tooling roadmap) is the authoritative list. Open a [feature request](https://github.com/robertgorsuch/AI-JasperReports-Generator/issues/new?template=feature_request.md) naming the tool ID (e.g. T1.2) you want to build against, and see [CONTRIBUTING](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/CONTRIBUTING.md) for the definition-of-done.
+The [Functionality backlog](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/upgrade-migration-playbook.md) (playbook sec 0, tooling roadmap) is the authoritative list. Open a [feature request](https://github.com/robertgorsuch/AI-JasperReports-Generator/issues/new?template=feature_request.md) naming the tool ID (e.g. T1.2) you want to build against, and see [CONTRIBUTING](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/CONTRIBUTING.md) for the definition-of-done.
 
 ---
 

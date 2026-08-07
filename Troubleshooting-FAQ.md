@@ -2,16 +2,16 @@
 
 The ten symptoms that account for most lost hours, in plain language.
 
-> **Canonical source:** [`references/gotchas.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/gotchas.md) (60+ issues indexed by symptom) and [`references/jr7-valid-elements.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/jr7-valid-elements.md). This page is the curated on-ramp.
+> **Canonical source:** [`references/gotchas.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/gotchas.md) (60+ issues indexed by symptom) and [`references/jr7-valid-elements.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/jr7-valid-elements.md). This page is the curated on-ramp.
 
 ### 1. My report deploys fine but running it returns an opaque `400`
-JasperReports Server 10's strict Jackson parser rejects **unknown jrxml elements at fill time**, not at compile time — a clean local compile proves nothing. Classic offenders: 6.x-era elements in a JR7 file, `isDefault` on a `.jrtx` style (must be `default="true"`), pie `seriesColors`, line/area plot properties. **Fix:** run [`lint_jrxml.ps1`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/scripts/lint_jrxml.ps1) before deploying — it catches these statically (and runs automatically inside `deploy_report.ps1`).
+JasperReports Server 10's strict Jackson parser rejects **unknown jrxml elements at fill time**, not at compile time — a clean local compile proves nothing. Classic offenders: 6.x-era elements in a JR7 file, `isDefault` on a `.jrtx` style (must be `default="true"`), pie `seriesColors`, line/area plot properties. **Fix:** run [`lint_jrxml.ps1`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/scripts/lint_jrxml.ps1) before deploying — it catches these statically (and runs automatically inside `deploy_report.ps1`).
 
 ### 2. My query works in psql but the report fails at fill time
 If the query starts with `WITH` (a CTE), the server's SQL security validator rejects it — another generic `400`. **Fix:** rewrite the CTE as a nested `FROM` subquery so the statement starts with `SELECT`. Verify in psql that results are identical first.
 
 ### 3. I created a dashboard via the REST API and it renders blank
-A hand-built dashboard model `PUT` to `/rest_v2/resources` stores successfully (201) and renders **nothing**. Dashboards must go through the **export → inject → import** flow. **Fix:** use [`compose_dashboard.ps1`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/scripts/compose_dashboard.ps1) / `build_dashlets.ps1 -Compose`.
+A hand-built dashboard model `PUT` to `/rest_v2/resources` stores successfully (201) and renders **nothing**. Dashboards must go through the **export → inject → import** flow. **Fix:** use [`compose_dashboard.ps1`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/scripts/compose_dashboard.ps1) / `build_dashlets.ps1 -Compose`.
 
 ### 4. Ad hoc view returns `500 "bytes is null"`
 Same root cause as #3 — ad hoc views can't be PUT either. **Fix:** `manage_adhoc.ps1` (import pattern).
@@ -36,4 +36,4 @@ The real error is usually in the **server response body**, not the script's stdo
 
 ---
 
-**Not here?** Search [`gotchas.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/gotchas.md) by symptom text, then [open an issue](https://github.com/robertgorsuch/AI-JasperReports-Generator/issues/new?template=bug_report.md) — fixes contributed back become linter rules where possible, so nobody debugs the same thing twice.
+**Not here?** Search [`gotchas.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/gotchas.md) by symptom text, then [open an issue](https://github.com/robertgorsuch/AI-JasperReports-Generator/issues/new?template=bug_report.md) — fixes contributed back become linter rules where possible, so nobody debugs the same thing twice.

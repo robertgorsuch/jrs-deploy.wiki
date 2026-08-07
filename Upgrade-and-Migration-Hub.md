@@ -2,7 +2,7 @@
 
 Everything you need to plan a JasperReports Server upgrade from **any version (4.7+) to 10.x**, distilled from the complete vendor documentation corpus and real field engagements.
 
-> **Canonical source:** [`references/upgrade-migration-playbook.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/upgrade-migration-playbook.md) — this page is a summary (facts as of 2026-08). Per-era depth: [`references/version-archive/`](https://github.com/robertgorsuch/AI-JasperReports-Generator/tree/main/.claude/skills/jasper-deploy/references/version-archive). Deep 9.0→10.1 delta: [`references/version-matrix.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/version-matrix.md).
+> **Canonical source:** [`references/upgrade-migration-playbook.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/upgrade-migration-playbook.md) — this page is a summary (facts as of 2026-08). Per-era depth: [`references/version-archive/`](https://github.com/robertgorsuch/AI-JasperReports-Generator/tree/main/plugins/jasper-deploy/skills/jasper-deploy/references/version-archive). Deep 9.0→10.1 delta: [`references/version-matrix.md`](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/version-matrix.md).
 
 ## The EOL clock (why upgrades are not optional)
 
@@ -36,8 +36,8 @@ Rules that trip everyone: **samedb only works from the adjacent release** (LTS�
 
 Field data across real engagements rates these Blocker + Common — plan them before anything else:
 
-1. **Keystore consistency** — upgrading onto another machine creates a second, incompatible keystore and locks everyone out. Carry `$HOME/.jrsks` + `.jrsksp` to the new environment *before first start*; if the upgrade ever prompts to "create a keystore," **abort**. ([Playbook sec 4a](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/upgrade-migration-playbook.md))
-2. **Large-repository export/import** — one-shot `js-export`/`js-import` is notoriously fragile at scale. Export from buildomatic (not the UI), raise JVM heap, slice by folder, verify the zip before touching the old server. ([Playbook sec 4b](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/.claude/skills/jasper-deploy/references/upgrade-migration-playbook.md))
+1. **Keystore consistency** — upgrading onto another machine creates a second, incompatible keystore and locks everyone out. Carry `$HOME/.jrsks` + `.jrsksp` to the new environment *before first start*; if the upgrade ever prompts to "create a keystore," **abort**. ([Playbook sec 4a](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/upgrade-migration-playbook.md))
+2. **Large-repository export/import** — one-shot `js-export`/`js-import` is notoriously fragile at scale. Export from buildomatic (not the UI), raise JVM heap, slice by folder, verify the zip before touching the old server. ([Playbook sec 4b](https://github.com/robertgorsuch/AI-JasperReports-Generator/blob/main/plugins/jasper-deploy/skills/jasper-deploy/references/upgrade-migration-playbook.md))
 
 ## The hardest hop: 10.0
 
